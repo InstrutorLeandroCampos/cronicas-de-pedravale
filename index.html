@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Crônicas de Pedravale</title>
+<meta name="claude:search" content="RPG de aventura medieval em pixel art, visto de cima, para jogar no navegador. O jogador escolhe guerreiro, arqueiro, mago ou clérigo, cumpre missões para a vila, enfrenta gosmas, goblins e esqueletos e desafia um rei lich numa cripta. Lembra os Zelda clássicos.">
+<meta name="description" content="RPG de aventura cooperativo em pixel art. Jogue sozinho ou com até três amigos, direto no navegador.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v8H0z' fill='%2310241f'/%3E%3Cpath d='M3 0h2v5H3z' fill='%23f3efd8'/%3E%3Cpath d='M1 5h6v1H1z' fill='%23e5533d'/%3E%3Cpath d='M3 6h2v2H3z' fill='%23b07a4e'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="game" aria-label="Mundo do jogo"></canvas>
+
+<main id="title">
+  <h1>Crônicas de Pedravale</h1>
+  <form id="start">
+    <fieldset id="classes"><legend>Escolha seu herói</legend></fieldset>
+    <p id="about"></p>
+    <label for="hero-name">Nome</label>
+    <input id="hero-name" maxlength="14" autocomplete="off" placeholder="Nome do herói">
+    <div class="row"><button id="solo" type="submit" class="main">Jogar sozinho</button><button id="host" type="button" class="net">Criar sala</button></div>
+    <div class="row net" id="joinrow"><label for="code" class="sr">Código da sala</label><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Código da sala"><button id="join" type="button">Entrar</button></div>
+    <p id="status" role="status"></p>
+  </form>
+</main>
+
+<div id="hud" hidden>
+  <section id="me"><canvas id="face" width="18" height="18"></canvas><div><b id="who"></b><div class="bar hp"><i></i><span id="hptext"></span></div><div class="bar xp"><i></i></div><small id="purse"></small></div></section>
+  <section id="party"></section>
+  <section id="map"><canvas id="mini" width="76" height="60"></canvas><b id="place"></b></section>
+  <section id="quest"><b></b><span></span></section>
+  <section id="boss" hidden><b></b><div class="bar hp"><i></i></div></section>
+  <section id="slots">
+    <div class="slot" id="s-skill"><i></i><b></b><kbd>K</kbd></div>
+    <div class="slot" id="s-dash"><i></i><b>Esquiva</b><kbd>Espaço</kbd></div>
+    <div class="slot" id="s-potion"><i></i><b></b><kbd>Q</kbd></div>
+  </section>
+  <p id="hint" hidden></p>
+  <div id="fallen" hidden><b>Você caiu</b><span></span></div>
+  <ul id="log" aria-live="polite"></ul>
+  <div id="banner" hidden><small></small><b></b></div>
+  <button id="menu-btn" aria-label="Abrir menu">Menu</button>
+  <input id="chat" maxlength="120" autocomplete="off" aria-label="Mensagem para o grupo" placeholder="Mensagem para o grupo" hidden>
+  <div id="touch" hidden><div id="stick"><i></i></div><button data-b="1" id="t-atk">Atacar</button><button data-b="2" id="t-skill">Poder</button><button data-b="4" id="t-dash">Esquiva</button><button data-b="8" id="t-pot">Poção</button><button data-b="48" id="t-use">Usar</button></div>
+</div>
+
+<div id="talk" class="panel" role="dialog" aria-labelledby="t-name" hidden><canvas width="18" height="18"></canvas><div><b id="t-name"></b> <small></small><p></p><div class="opts"></div></div></div>
+
+<div id="pause" class="panel" role="dialog" aria-labelledby="p-title" hidden>
+  <h2 id="p-title">Pausa</h2>
+  <div id="room" class="net"><p id="roomtext">Convide até três amigos para esta aventura.</p><div class="row"><output id="roomcode" hidden></output><button id="invite">Abrir sala</button></div></div>
+  <dl><dt>Andar</dt><dd>WASD ou setas</dd><dt>Atacar</dt><dd>Mouse ou J</dd><dt id="k-skill">Poder</dt><dd>Botão direito ou K</dd><dt>Esquivar</dt><dd>Espaço</dd><dt>Poção</dt><dd>Q</dd><dt>Falar, colher, levantar aliado</dt><dd>E</dd><dt>Conversar</dt><dd>Enter</dd></dl>
+  <div class="row"><button id="resume" class="main">Continuar</button><button id="sound"></button></div>
+  <div class="row"><button id="restart">Recomeçar história</button><button id="quit">Salvar e sair</button></div>
+</div>
+
+<div id="win" class="panel" role="dialog" aria-labelledby="w-title" hidden><h2 id="w-title">Pedravale está salva</h2><p>Malachar caiu e a mata voltou a respirar. O mundo continua aberto: os chefes voltam de tempos em tempos para quem quiser revanche.</p><button class="main" id="w-ok">Continuar explorando</button></div>
+<script type="module" src="./src/client/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "cronicas-de-pedravale",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "e2e": "node e2e/coop.mjs",
+    "signal": "peerjs --port 9000 --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "peer": "^1.0.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "@fontsource/pixelify-sans": "^6.0.0",
+    "peerjs": "^1.5.5"
+  }
+}
